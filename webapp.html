@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ed">
+  <title>Tic Tac Toe</title>
+  <style>
+    :root { color-scheme: light; --ink:#173b3b; --muted:#54716f; --accent:#e45e78; --blue:#197d83; --paper:#dff4ed; --line:#b9ddd2; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; display:grid; place-items:center; padding:clamp(28px,7vh,72px) 22px; background:linear-gradient(145deg,#d8eee4,#b9d9d0 48%,#eaf1d7); color:var(--ink); font-family:Georgia,"Times New Roman",serif; }
+    main { width:min(100%,480px); text-align:center; padding:12px 0 24px; }
+    .eyebrow { margin:0 0 16px; color:#197d83; font-family:ui-sans-serif,system-ui,sans-serif; font-size:.72rem; font-weight:800; letter-spacing:.22em; text-transform:uppercase; }
+    h1 { margin:0; color:#174f4c; font-family:"Trebuchet MS",ui-sans-serif,sans-serif; font-size:clamp(2.8rem,11vw,4.2rem); letter-spacing:-.065em; line-height:1.05; text-shadow:2px 3px 0 #ffffff9c; }
+    .intro { margin:18px 0 34px; color:var(--muted); font-size:1.08rem; }
+    .panel { padding:clamp(26px,7vw,38px); border:1px solid #fff; border-radius:30px; background:#fafff8ed; box-shadow:0 20px 55px #245c4c24; }
+    .choose { margin:0 0 16px; font-family:ui-sans-serif,system-ui,sans-serif; font-weight:750; }
+    .choices { display:flex; justify-content:center; gap:14px; margin-bottom:26px; }
+    button { font:inherit; }
+    .choice, .restart { border:0; border-radius:999px; cursor:pointer; font-weight:750; transition:transform .15s,background .15s,box-shadow .15s; }
+    .choice { min-width:104px; padding:12px 22px; background:#e1f1e9; color:var(--ink); }
+    .choice:hover,.restart:hover { transform:translateY(-2px); }
+    .choice[aria-pressed="true"] { color:white; background:linear-gradient(135deg,#9c59d1,#557de9); box-shadow:0 5px 15px #704fc438; }
+    .status { min-height:1.6em; margin:6px 0 22px; color:var(--muted); font-family:ui-sans-serif,system-ui,sans-serif; font-weight:650; }
+    .board { display:grid; grid-template-columns:repeat(3,1fr); gap:13px; width:min(100%,340px); margin:0 auto 4px; }
+    .cell { aspect-ratio:1; border:2px solid white; border-radius:20px; background:linear-gradient(145deg,#fffdf0,#e7f6ee); color:var(--ink); cursor:pointer; font-family:"Trebuchet MS",ui-sans-serif,sans-serif; font-size:clamp(2.7rem,14vw,4.1rem); font-weight:800; line-height:1; box-shadow:0 5px 0 #c2ddd2; }
+    .cell:hover:enabled { background:linear-gradient(145deg,#ffe8e8,#d9f2ee); transform:translateY(-2px); }
+    .cell:disabled { cursor:default; }
+    .cell.x { color:var(--accent); } .cell.o { color:var(--blue); }
+    .cell:focus-visible,.choice:focus-visible,.restart:focus-visible { outline:3px solid #e6a448; outline-offset:3px; }
+    .restart { margin-top:28px; padding:13px 26px; color:white; font-family:ui-sans-serif,system-ui,sans-serif; background:linear-gradient(135deg,#e45e78,#e68b50); box-shadow:0 5px 0 #c45368; }
+    .note { margin:22px 0 0; color:#54716f; font-family:ui-sans-serif,system-ui,sans-serif; font-size:.82rem; }
+    .back-link { display:inline-block; margin-top:24px; color:#176d72; font-family:ui-sans-serif,system-ui,sans-serif; font-size:.9rem; font-weight:750; text-decoration-thickness:1px; text-underline-offset:4px; }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { transition:none !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">A little friendly challenge</p>
+    <h1>Tic Tac Toe</h1>
+    <p class="intro">Pick your mark. Three in a row wins.</p>
+    <section class="panel" aria-label="Tic tac toe game">
+      <p class="choose">Choose your mark</p>
+      <div class="choices" role="group" aria-label="Choose X or O">
+        <button class="choice" type="button" data-mark="X" aria-pressed="false">Play as X</button>
+        <button class="choice" type="button" data-mark="O" aria-pressed="false">Play as O</button>
+      </div>
+      <p class="status" id="status" aria-live="polite">Choose X or O to start!</p>
+      <div class="board" role="group" aria-label="Tic tac toe board">
+        <button class="cell" type="button" aria-label="Row 1, column 1"></button><button class="cell" type="button" aria-label="Row 1, column 2"></button><button class="cell" type="button" aria-label="Row 1, column 3"></button>
+        <button class="cell" type="button" aria-label="Row 2, column 1"></button><button class="cell" type="button" aria-label="Row 2, column 2"></button><button class="cell" type="button" aria-label="Row 2, column 3"></button>
+        <button class="cell" type="button" aria-label="Row 3, column 1"></button><button class="cell" type="button" aria-label="Row 3, column 2"></button><button class="cell" type="button" aria-label="Row 3, column 3"></button>
+      </div>
+      <button class="restart" id="restart" type="button">New game</button>
+    </section>
+    <p class="note">The computer takes the other mark.</p>
+    <a class="back-link" href="fromscratch.html">← Back to From Scratch</a>
+  </main>
+  <script>
+    (() => {
+      const cells = [...document.querySelectorAll('.cell')];
+      const status = document.querySelector('#status');
+      const choices = [...document.querySelectorAll('.choice')];
+      const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+      let board = Array(9).fill('');
+      let player = 'X';
+      let computer = 'O';
+      let selected = false;
+      let finished = false;
+      let thinking = false;
+
+      function winner(mark) { return wins.some(line => line.every(i => board[i] === mark)); }
+      function finishIfNeeded() {
+        if (winner(player)) { status.textContent = 'You win! Nicely played.'; finished = true; }
+        else if (winner(computer)) { status.textContent = 'Computer wins. Try again!'; finished = true; }
+        else if (board.every(Boolean)) { status.textContent = 'It’s a draw!'; finished = true; }
+        return finished;
+      }
+      function paint() {
+        cells.forEach((cell, i) => {
+          cell.textContent = board[i];
+          cell.classList.toggle('x', board[i] === 'X');
+          cell.classList.toggle('o', board[i] === 'O');
+          cell.disabled = !selected || Boolean(board[i]) || finished || thinking;
+          if (board[i]) cell.setAttribute('aria-label', `Row ${Math.floor(i / 3) + 1}, column ${i % 3 + 1}, ${board[i]}`);
+          else cell.setAttribute('aria-label', `Row ${Math.floor(i / 3) + 1}, column ${i % 3 + 1}, empty`);
+        });
+      }
+      function chooseComputerMove() {
+        // Win if possible, block an immediate player win, then favor the center and corners.
+        for (const mark of [computer, player]) {
+          for (let i = 0; i < 9; i++) {
+            if (!board[i]) { board[i] = mark; const winsNow = winner(mark); board[i] = ''; if (winsNow) return i; }
+          }
+        }
+        if (!board[4]) return 4;
+        const corners = [0,2,6,8].filter(i => !board[i]);
+        if (corners.length) return corners[Math.floor(Math.random() * corners.length)];
+        const open = board.map((v,i) => v ? -1 : i).filter(i => i >= 0);
+        return open[Math.floor(Math.random() * open.length)];
+      }
+      function computerTurn() {
+        if (finished) return;
+        thinking = true; status.textContent = 'Computer is thinking…'; paint();
+        window.setTimeout(() => {
+          const move = chooseComputerMove();
+          if (move !== undefined) board[move] = computer;
+          thinking = false;
+          if (!finishIfNeeded()) status.textContent = `You’re ${player}. Your turn!`;
+          paint();
+        }, 450);
+      }
+      cells.forEach((cell, i) => cell.addEventListener('click', () => {
+        if (finished || thinking || board[i]) return;
+        board[i] = player;
+        if (!finishIfNeeded()) computerTurn();
+        paint();
+      }));
+      function newGame(mark = player) {
+        selected = Boolean(mark);
+        if (!selected) { player = 'X'; computer = 'O'; }
+        player = mark; computer = mark === 'X' ? 'O' : 'X'; board = Array(9).fill(''); finished = false; thinking = false;
+        choices.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mark === player)));
+        status.textContent = `You’re ${player}. ${player === 'X' ? 'Your turn!' : 'Computer goes first.'}`;
+        paint();
+        if (player === 'O') computerTurn();
+      }
+      choices.forEach(button => button.addEventListener('click', () => newGame(button.dataset.mark)));
+      document.querySelector('#restart').addEventListener('click', () => newGame(player));
+      paint();
+    })();
+  </script>
+</body>
+</html>

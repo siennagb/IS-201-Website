@@ -1,0 +1,46 @@
+/* Original stylesheet for the from-scratch dance page. */
+:root { --ink:#302638; --muted:#655c68; --violet:#654a78; --rose:#c15d76; --paper:#fffaf7; --line:#eadde3; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; color:var(--ink); background:#f1e9ef; font-family:Georgia,'Times New Roman',serif; line-height:1.7; }
+a { color:#fff; font-weight:700; text-underline-offset:4px; }
+a:hover { color:#ffd4a7; }
+.masthead { position:relative; min-height:490px; padding:24px max(7vw,24px) 62px; color:white; background:linear-gradient(105deg,#352a49ed 0%,#714e72c9 60%,#b35f78a8),url('../assets/img/14.webp') center 48%/cover; }
+.site-nav { max-width:1100px; margin:auto; display:flex; justify-content:space-between; }
+.hero-copy { max-width:1100px; margin:54px auto 0; }
+.kicker { margin:0 0 8px; color:var(--rose); font:700 .76rem/1.3 Arial,sans-serif; letter-spacing:.17em; text-transform:uppercase; }
+.masthead .kicker { color:#ffd4b4; }
+h1,h2 { font-family:Arial,Helvetica,sans-serif; line-height:1.08; }
+.hero-copy h1 { margin:0 0 14px; font-size:clamp(4rem,10vw,7rem); letter-spacing:-.07em; text-transform:uppercase; }
+.hero-copy h1 em { color:#ffd3aa; font-style:normal; }
+.hero-copy>p:not(.kicker) { max-width:470px; color:#f3eaf2; font-size:1.12rem; }
+.scroll-link { display:inline-block; margin-top:16px; }
+.issue-mark { position:absolute; right:max(7vw,24px); bottom:26px; font:700 .7rem Arial,sans-serif; letter-spacing:.18em; }
+main { width:min(1100px,90%); margin:0 auto 70px; }
+.intro-layout { display:grid; grid-template-columns:.9fr 1.1fr; gap:46px; align-items:center; padding:74px 0; }
+.intro-copy h2,.section-heading h2,.video-section h2,.data-section h2 { margin:0 0 17px; color:var(--violet); font-size:clamp(1.8rem,4vw,2.7rem); }
+.intro-copy>p:not(.kicker),.video-section p:not(.kicker),.data-section>p:not(.kicker) { color:var(--muted); }
+.photo-block { padding:12px; background:#fff; box-shadow:12px 14px 0 #d6bdce; transform:rotate(1deg); }
+.photo-block img { display:block; width:100%; max-height:350px; object-fit:cover; }
+.photo-caption { margin:8px 2px 0; color:var(--muted); font-size:.85rem; }
+.planning-section { padding:50px clamp(22px,6vw,74px); background:#fffaf7; border-radius:4px 56px 4px 56px; }
+.section-heading { display:flex; justify-content:space-between; align-items:end; gap:24px; }
+.section-heading h2 { margin-bottom:0; }
+.steps-card { margin-top:24px; padding:22px 28px; border-left:4px solid var(--rose); background:#f8eff4; }
+ol { padding-left:24px; }
+ol li { margin:9px 0; font-weight:700; }
+ol ul { padding-left:22px; color:var(--muted); font-weight:400; }
+.dance-note { color:var(--muted); font-style:italic; }
+.video-section { display:grid; grid-template-columns:.7fr 1.3fr; gap:42px; align-items:center; padding:76px 0; }
+.video-wrap,.tableau-wrap { position:relative; width:100%; overflow:hidden; background:#ded3df; }
+.video-wrap { aspect-ratio:16/9; box-shadow:12px 12px 0 #d8b5c6; }
+.video-wrap iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+.data-section { padding:38px; color:var(--ink); background:#e5d8e3; }
+.data-section h2 { max-width:720px; }
+.data-section>p:not(.kicker) { max-width:700px; }
+.tableau-wrap { height:620px; margin-top:24px; background:#fff; }
+.tableau-wrap iframe { width:100%; height:100%; border:0; }
+footer { padding:30px 20px; color:#fff; background:#382d47; text-align:center; }
+footer p { margin:8px 0 0; color:#ded2e2; }
+@media(max-width:760px) { .masthead { min-height:440px; } .hero-copy { margin-top:64px; } .intro-layout,.video-section { grid-template-columns:1fr; gap:28px; } .intro-layout { padding:48px 0; } .section-heading { display:block; } .tableau-wrap { height:500px; } .issue-mark { font-size:.58rem; } }
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
